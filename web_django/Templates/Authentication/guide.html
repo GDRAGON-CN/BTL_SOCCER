@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Center</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+  />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet"
+  />
+  <script
+    src="https://kit.fontawesome.com/be5a5c6271.js"
+    crossorigin="anonymous"
+  ></script>
+</head>
+<body>
+<body>
+  <!-- Navbar -->
+  <nav class="header__navbar-help">
+    <ul class="header__nav-list-help">
+      <li class="header__nav-item-help">
+        <div class="header__logo-help">
+          <img src="{% static 'image/web-logo.png' %}" alt="" class="header__logo-img-help" />
+        </div>
+      </li>
+      <li class="header__nav-item-help">
+        <a href="{% url 'main' %}" class="header__nav-link-help">Trang chủ</a>
+      </li>
+      <li class="header__nav-item-help">
+        <span class="header__desc-help">Trung tâm trợ giúp</span>
+      </li>
+    </ul>
+    <ul class="header__nav-list-help">
+      <li class="header__nav-item-help">
+        <a href="{% url 'policy' %}" target="_blank" class="header__nav-policy-help">Chính sách &amp; bảo mật</a>
+      </li>
+    </ul>
+  </nav>
+  <!-- Header -->
+  <div class="header__container-help">
+    <h1 class="header__heading-help-text">
+      Xin chào, chúng tôi có thể giúp gì cho bạn?
+    </h1>
+  </div>
+  <!-- Main -->
+  <div class="main__container">
+    <div class="help">
+      <!-- Sidebar -->
+      <div class="help__sidebar">
+        <h3 class="help__sidebar-title">Câu hỏi thường gặp</h3>
+        <ul class="help__list">
+          <li><a href="#" onclick="showContent('payment')">Cách thanh toán</a></li>
+          <li><a href="#" onclick="showContent('account')">Quản lý tài khoản</a></li>
+          <li><a href="#" onclick="showContent('policy')">Chính sách & bảo mật</a></li>
+          <li><a href="#" onclick="showContent('shipping')">Giao hàng & vận chuyển</a></li>
+        </ul>
+      </div>
+      <!-- Content -->
+      <div id="help-content" class="help__content">
+        <h3>Xin chào 👋</h3>
+        <p>Chọn một câu hỏi bên trái để xem chi tiết.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+          <h3>Về chúng tôi</h3>
+          <p class="footer-description">Cửa hàng thể thao uy tín, chất lượng hàng đầu Việt Nam</p>
+          <div class="social-links">
+              <a href="#" aria-label="Facebook">
+                  <i class="fa-brands fa-facebook"></i>              
+              </a>
+              <a href="#" aria-label="Instagram">
+                  <i class="fa-brands fa-instagram"></i>
+              </a>
+          </div>
+      </div>
+      
+      <div class="footer-section">
+          <h3>Liên kết</h3>
+          <ul>
+              <li><a href="/">Trang chủ</a></li>
+              <li><a href="{% url 'guide' %}">Trợ giúp</a></li>
+              <li><a href="{% url 'policy' %}">Điều khoản & Dịch vụ</a></li>
+          </ul>
+      </div>
+      <div class="footer-section">
+          <h3>Liên hệ</h3>
+          <ul>
+              <li><i class="fa-solid fa-envelope"></i> SportClothes@example.com</li>
+              <li><i class="fa-solid fa-phone"></i> (84) 123-456-789</li>
+              <li><i class="fa-solid fa-location-dot"></i> Hà Nội, Việt Nam</li>
+          </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 SportClothes. Tất cả quyền được bảo lưu.</p>
+    </div>
+  </div>
+  <script>
+    function showContent(type) {
+      let content = document.getElementById("help-content");
+      if (type === "payment") {
+        content.innerHTML = `
+          <h3>Cách thanh toán</h3>
+          <p>Hỗ trợ nhiều hình thức: thẻ tín dụng/ghi nợ, ví điện tử, chuyển khoản ngân hàng. Đảm bảo an toàn giao dịch và xác nhận đơn hàng ngay sau khi thanh toán thành công.</p>
+        `;
+      } else if (type === "account") {
+        content.innerHTML = `
+          <h3>Quản lý tài khoản</h3>
+          <p>Đăng ký và đăng nhập dễ dàng qua email. Có thể cập nhật thông tin cá nhân, đổi mật khẩu, quản lý đơn hàng và lịch sử mua sắm.</p>
+        `;
+      } else if (type === "policy") {
+        content.innerHTML = `
+          <h3>Chính sách & bảo mật</h3>
+          <p>Cam kết bảo mật thông tin khách hàng. Chính sách đổi trả, hoàn tiền rõ ràng, minh bạch. Dữ liệu cá nhân được mã hóa và chỉ dùng cho mục đích giao dịch.</p>
+        `;
+      } else if (type === "shipping") {
+        content.innerHTML = `
+          <h3>Giao hàng & vận chuyển</h3>
+          <p>Hỗ trợ giao hàng toàn quốc, nhiều lựa chọn vận chuyển. Thời gian giao hàng linh hoạt tùy theo khu vực. Cho phép theo dõi trạng thái đơn hàng trực tuyến.</p>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
